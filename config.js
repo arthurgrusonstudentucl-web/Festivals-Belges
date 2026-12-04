@@ -1,152 +1,190 @@
+// config.js pour le template officiel Mapbox Storytelling
+// https://github.com/mapbox/storytelling
+// Chiffres : onglet "FINAL 2025" (artistes programmés) et "Choix festivals" (affluence).
+// Coordonnées approximatives des sites : à vérifier (voir étape 4).
+
 var config = {
-    style: 'mapbox://styles/mapbox/streets-v12',//REMPLIR ICI AVEC VOTRE STYLE
-    accessToken: 'YOUR_TOKEN',//REMPLIR ICI VOTRE TOKEN
-    showMarkers: false,
-    markerColor: '#3FB1CE',
-    //projection: 'equirectangular',
-    inset: true,
-    insetOptions: {
-        markerColor: 'orange'
-    },
-    insetPosition: 'bottom-right',
-    theme: 'dark',
+    style: 'mapbox://styles/arthurgruson8/cmx92ir7r00lh01qw8w5k1k7y',    accessToken: 'pk.eyJ1IjoiYXJ0aHVyZ3J1c29uOCIsImEiOiJjbXg5MHd3dHcwZmR1MnpzZnRqZWhodDNmIn0.5wfg2u3yvx_nYyY02_Zm5A',          // pk.xxxxx (Account > Tokens)
+    showMarkers: true,
+    markerColor: '#d6336c',
+    projection: 'mercator',
+    inset: true,                                    // petite carte de situation en coin
+    theme: 'light',
     use3dTerrain: false,
     auto: false,
-    title: 'Situation en Ukraine',//REMPLIR ICI
-    subtitle: 'Depuis 2022....',//REMPLIR ICI
-    byline: 'Par Nicolas Baudoux',//REMPLIR ICI
-    footer: 'Source: source citations, etc.',//REMPLIR ICI
+    title: 'Les grands festivals belges en 2025',
+    subtitle: '10 festivals, 1 676 artistes : qui monte sur scène en Belgique ?',
+    byline: 'Par Arthur Gruson',
+    footer: 'Sources : programmations officielles 2025, presse belge (affluence). Carte : © Mapbox © OpenStreetMap',
     chapters: [
         {
-            id: 'bloc-1',//VOTRE PREMIER BLOC
+            id: 'intro',
             alignment: 'left',
             hidden: false,
-            title: '',
+            title: 'Un petit pays, dix grands festivals',
             image: '',
-            description: 'Voici l’Ukraine, en guerre depuis 2022.',//REMPLIR ICI
-            location: {
-                center: [29.35893, 48.14822],//VOUS POUVEZ CHANGER ICI
-                zoom: 4.06,//VOUS POUVEZ CHANGER ICI
-                pitch: 0,//VOUS POUVEZ CHANGER ICI
-                bearing: 0//VOUS POUVEZ CHANGER ICI
-            },
+            description: 'De Dessel à Dour, la Belgique accueille chaque été plusieurs des plus grands festivals d\'Europe. Ensemble, les dix festivals étudiés ont programmé 1 676 artistes en 2025.',
+            location: { center: [4.55, 50.80], zoom: 7.2, pitch: 0, bearing: 0 },
             mapAnimation: 'flyTo',
             rotateAnimation: false,
             callback: '',
-            onChapterEnter: [
-                 {
-                     layer: 'bombardements',//VOUS POUVEZ CHANGER ICI
-                     opacity: 0//VOUS POUVEZ CHANGER ICI
-                 },
-                {
-                     layer: 'Ukraine_control_map_19nov',//VOUS POUVEZ CHANGER ICI
-                     opacity: 0//VOUS POUVEZ CHANGER ICI
-                 },
-                {
-                     layer: 'oleksandriia',//VOUS POUVEZ CHANGER ICI
-                     opacity: 0//VOUS POUVEZ CHANGER ICI
-                 }
-
-            ],
-            onChapterExit: [
-                // {
-                //     layer: 'layer-name',
-                //     opacity: 0
-                // }
-            ]
+            onChapterEnter: [],
+            onChapterExit: []
         },
         {
-            id: 'bloc-2',//VOTRE DEUXIEME BLOC
-            alignment: 'left',
+            id: 'tomorrowland',
+            alignment: 'right',
             hidden: false,
-            title: '',
+            title: 'Tomorrowland – Boom',
             image: '',
-            description: 'Depuis plus de 3 ans, l’Ukraine est occupée par les Russes dans les territoires du Sud-Est.',
-            location: {
-                center: [29.35893, 48.14822],
-                zoom: 5.06,
-                pitch: 0,
-                bearing: 0
-            },
+            description: '<b>400 000 festivaliers</b> · 612 artistes, presque tous électro.<br>32 % d\'artistes belges · 18 % de femmes.',
+            location: { center: [4.3770, 51.0905], zoom: 13.5, pitch: 45, bearing: 0 },
             mapAnimation: 'flyTo',
             rotateAnimation: false,
             callback: '',
-            onChapterEnter: [
-               {
-                     layer: 'Ukraine_control_map_19nov',
-                     opacity: 1,
-                     duration: 3000
-                 }
-            ],
-            onChapterExit: [
-
-            ]
-        }, 
-        {
-            id: 'bloc-3',//VOTRE TROISIEME BLOC
-            alignment: 'left',
-            hidden: false,
-            title: '',
-            image: '',
-            description: 'XXX',
-            location: {
-                center: [29.35893, 48.14822],
-                zoom: 10.06,
-                pitch: 0,
-                bearing: 0
-            },
-            mapAnimation: 'flyTo',
-            rotateAnimation: false,
-            callback: '',
-            onChapterEnter: [
-
-
-            ],
+            onChapterEnter: [],
             onChapterExit: []
-        }, 
+        },
         {
-            id: 'bloc-4',//VOTRE QUATRIEME BLOC
+            id: 'rockwerchter',
             alignment: 'left',
             hidden: false,
-            title: '',
+            title: 'Rock Werchter – Werchter',
             image: '',
-            description: 'XXX',
-            location: {
-                center: [29.35893, 48.14822],
-                zoom: 10.06,
-                pitch: 0,
-                bearing: 0
-            },
+            description: '<b>352 000 festivaliers</b> · 100 artistes, surtout rock et pop.<br>18 % d\'artistes belges · 23 % de femmes.',
+            location: { center: [4.6856, 50.9707], zoom: 13.5, pitch: 45, bearing: 0 },
             mapAnimation: 'flyTo',
             rotateAnimation: false,
             callback: '',
-            onChapterEnter: [
-
-
-            ],
+            onChapterEnter: [],
             onChapterExit: []
-        }, {
-            id: 'bloc-5',//VOTRE CINQUIEME BLOC
-            alignment: 'left',
+        },
+        {
+            id: 'graspop',
+            alignment: 'right',
             hidden: false,
-            title: '',
+            title: 'Graspop Metal Meeting – Dessel',
             image: '',
-            description: 'XXX',
-            location: {
-                center: [29.35893, 48.14822],
-                zoom: 10.06,
-                pitch: 0,
-                bearing: 0
-            },
+            description: '<b>245 000 festivaliers</b> · 129 artistes, très majoritairement métal.<br>Le moins belge (4 %) et le moins féminin (5 %) des dix.',
+            location: { center: [5.1140, 51.2410], zoom: 13.5, pitch: 45, bearing: 0 },
             mapAnimation: 'flyTo',
             rotateAnimation: false,
             callback: '',
-            onChapterEnter: [
-
-                
-            ],
+            onChapterEnter: [],
+            onChapterExit: []
+        },
+        {
+            id: 'pukkelpop',
+            alignment: 'left',
+            hidden: false,
+            title: 'Pukkelpop – Hasselt (Kiewit)',
+            image: '',
+            description: '<b>200 000 festivaliers</b> · 185 artistes, électro et rock en tête.<br>37 % d\'artistes belges · 28 % de femmes.',
+            location: { center: [5.3640, 50.9600], zoom: 13.5, pitch: 45, bearing: 0 },
+            mapAnimation: 'flyTo',
+            rotateAnimation: false,
+            callback: '',
+            onChapterEnter: [],
+            onChapterExit: []
+        },
+        {
+            id: 'lokeren',
+            alignment: 'right',
+            hidden: false,
+            title: 'Lokerse Feesten – Lokeren',
+            image: '',
+            description: '<b>131 000 festivaliers</b> · 98 artistes, électro et rock.<br>54 % d\'artistes belges · 16 % de femmes.',
+            location: { center: [3.9905, 51.1040], zoom: 14, pitch: 45, bearing: 0 },
+            mapAnimation: 'flyTo',
+            rotateAnimation: false,
+            callback: '',
+            onChapterEnter: [],
+            onChapterExit: []
+        },
+        {
+            id: 'couleurcafe',
+            alignment: 'left',
+            hidden: false,
+            title: 'Couleur Café – Bruxelles',
+            image: '',
+            description: '<b>226 580 festivaliers</b> · 80 artistes, reggae en tête.<br>19 % d\'artistes belges · 28 % de femmes.',
+            location: { center: [4.3370, 50.8980], zoom: 14, pitch: 45, bearing: 0 },
+            mapAnimation: 'flyTo',
+            rotateAnimation: false,
+            callback: '',
+            onChapterEnter: [],
+            onChapterExit: []
+        },
+        {
+            id: 'dour',
+            alignment: 'right',
+            hidden: false,
+            title: 'Dour Festival – Dour',
+            image: '',
+            description: '<b>220 000 festivaliers</b> · 213 artistes, électro et rap.<br>23 % d\'artistes belges · 25 % de femmes.',
+            location: { center: [3.7745, 50.4010], zoom: 13.5, pitch: 45, bearing: 0 },
+            mapAnimation: 'flyTo',
+            rotateAnimation: false,
+            callback: '',
+            onChapterEnter: [],
+            onChapterExit: []
+        },
+        {
+            id: 'solidarites',
+            alignment: 'left',
+            hidden: false,
+            title: 'Les Solidarités – Namur',
+            image: '',
+            description: '<b>60 000 festivaliers</b> · 44 artistes, pop et rock.<br>55 % d\'artistes belges · 32 % de femmes, la part la plus élevée des dix.',
+            location: { center: [4.8600, 50.4590], zoom: 14, pitch: 45, bearing: 0 },
+            mapAnimation: 'flyTo',
+            rotateAnimation: false,
+            callback: '',
+            onChapterEnter: [],
+            onChapterExit: []
+        },
+        {
+            id: 'lesardentes',
+            alignment: 'right',
+            hidden: false,
+            title: 'Les Ardentes – Liège (Rocourt)',
+            image: '',
+            description: '<b>245 000 festivaliers</b> · 126 artistes, surtout rap et hip-hop.<br>12 % d\'artistes belges · 21 % de femmes.',
+            location: { center: [5.5530, 50.6705], zoom: 13.5, pitch: 45, bearing: 0 },
+            mapAnimation: 'flyTo',
+            rotateAnimation: false,
+            callback: '',
+            onChapterEnter: [],
+            onChapterExit: []
+        },
+        {
+            id: 'francofolies',
+            alignment: 'left',
+            hidden: false,
+            title: 'Francofolies – Spa',
+            image: '',
+            description: '<b>110 000 festivaliers</b> · 89 artistes, surtout pop.<br>57 % d\'artistes belges, la part la plus élevée des dix · 26 % de femmes.',
+            location: { center: [5.8650, 50.4920], zoom: 14, pitch: 45, bearing: 0 },
+            mapAnimation: 'flyTo',
+            rotateAnimation: false,
+            callback: '',
+            onChapterEnter: [],
+            onChapterExit: []
+        },
+        {
+            id: 'conclusion',
+            alignment: 'fully',
+            hidden: false,
+            title: 'Ce que montre la carte',
+            image: '',
+            description: 'Les gros festivals flamands et Les Ardentes misent sur l\'international, tandis que les Francofolies, les Solidarités et les Lokerse Feesten font la part belle aux artistes belges. Partout, les femmes restent minoritaires sur scène.',
+            location: { center: [4.55, 50.80], zoom: 7.2, pitch: 0, bearing: 0 },
+            mapAnimation: 'flyTo',
+            rotateAnimation: false,
+            callback: '',
+            onChapterEnter: [],
             onChapterExit: []
         }
-       
     ]
 };
+
